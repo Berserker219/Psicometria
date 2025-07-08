@@ -1,0 +1,19 @@
+<header>
+    <nav>
+        <ul class="left-menu">
+            <li class="logo">Psicometría</li>
+        </ul>
+        <ul class="right-menu">
+            <li><a href="{% url 'taller:inicio' %}">Inicio</a></li>
+            <li><a href="{% url 'taller:taller_list' %}">Talleres</a></li>
+            <li><a href="{% url 'taller:nosotros' %}">Nosotros</a></li>
+            <li class="separator">|</li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'users:logout' %}">Cerrar Sesión</a></li>
+            {% else %}
+                <li><a href="{% url 'users:login' %}">Iniciar Sesión</a></li>
+                <li><a href="{% url 'users:register' %}">Registrarse</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="talleres-container">
+    <div>
+        <h1>Talleres</h1>
+    </div>
+    <div class="talleres-grid">
+        {% for taller in talleres %}
+            <div class="taller-card">
+                <a href="{% url 'taller:taller_detail' taller.id %}">
+                    {% if taller.imagen %}
+                        <img src="{{ taller.imagen.url }}" alt="{{ taller.nombre }}" class="taller-image">
+                    {% endif %}
+                    <h2>{{ taller.nombre }}</h2>
+                </a>
+                <div class="taller-content">
+                    <p>{{ taller.descripcion }}</p>
+                    <p><strong>Fecha inicio:</strong> {{ taller.fecha_inicio }}</p>
+                    <p><strong>Fecha fin:</strong> {{ taller.fecha_fin }}</p>
+                    <a href="{{ taller.lugar }}" target="_blank">Ver en Google</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No hay talleres disponibles en este momento.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

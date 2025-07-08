@@ -1,0 +1,12 @@
+from django.contrib import admin
+from django.urls import path, include
+from . import views
+
+app_name = 'taller'
+
+urlpatterns = [
+    path('', views.InicioView.as_view(), name='inicio'),
+    path('talleres/', views.TallerListView.as_view(), name='taller_list'),
+    path('nosotros/', views.NosotrosView.as_view(), name='nosotros'),
+    path('<int:pk>/detalles/', views.TallerDetailView.as_view(), name='taller_detail'),
+] 

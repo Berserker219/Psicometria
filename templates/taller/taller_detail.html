@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="taller-detail-container">
+
+  <h1 class="titulo-taller">{{ taller.nombre }}</h1>
+  {% if taller.imagen %}
+    <img src="{{ taller.imagen.url }}" alt="Imagen del taller {{ taller.nombre }}" class="taller-banner">
+  {% endif %}
+
+  <div class="taller-info">
+    <p><strong>📘 Descripción:</strong> {{ taller.descripcion }}</p>
+    <p><strong>📅 Fecha:</strong> {{ taller.fecha_inicio }}</p>
+    <p><strong>🕒 Hora:</strong> {{ taller.hora_inicio }}</p>
+    {% if horas or minutos %}
+      <p><strong>⏳ Duración:</strong>
+        {% if horas %}{{ horas }} horas{% endif %}
+        {% if minutos %} {{ minutos }} minutos{% endif %}
+      </p>
+    {% endif %}
+  </div>
+
+  {% if taller.maestros.all %}
+  <div class="taller-maestros">
+    <h2>👩‍🏫 Maestro(s)</h2>
+    <ul>
+      {% for maestro in taller.maestros.all %}
+        <li><a href="{% url 'maestros:maestro_detalle' maestro.id %}"><strong>{{ maestro.nombre }}</strong> – {{ maestro.descripcion }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="map-section">
+    <h3>📍 Ubicación en el mapa</h3>
+    <p><strong>Dirección:</strong> {{ taller.lugar }}</p>
+    <iframe
+      width="100%"
+      height="300"
+      style="border:0"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q={{ taller.lugar|urlencode }}&output=embed">
+    </iframe>
+  </div>
+
+  <div class="inscripcion-section">
+    <h2>📝 Inscripción</h2>
+    {% if inscritos %}
+      <button class="inscribirse-btn">Inscribirse</button>
+    {% else %}
+      <p>No hay inscritos en este taller.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+
+<!-- 
+Poner seccion de comenttarios
+Poner calificacion del taller
+Poner boton de inscribirse
+Poner boton de calificar taller
+Poner imangen del instructor y su descripcion
+-->

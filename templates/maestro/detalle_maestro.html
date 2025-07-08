@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="maestro-detail-container">
+    <h1 class="titulo-maestro">{{ maestro.nombre }} {{maestro.apellido}}</h1>
+
+    {% if maestro.imagen %}
+        <img src="{{ maestro.imagen.url }}" alt="Imagen del maestro {{ maestro.nombre }}" class="maestro-banner">
+    {% endif %}
+
+    <div class="maestro-info">
+        <p><strong>📘 Descripción:</strong> {{ maestro.descripcion }}</p>
+    </div>
+
+    <div class="talleres-section">
+        <h2>🛠️ Talleres impartidos</h2>
+        {% if maestro.talleres.all %}
+            <ul>
+                {% for taller in maestro.talleres.all %}
+                    <li><a href="{% url 'taller:taller_detail' taller.id %}">{{ taller.nombre }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No hay talleres impartidos por este maestro.</p>
+        {% endif %}
+    </div>
+
+{% endblock%}
