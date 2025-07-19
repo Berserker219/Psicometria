@@ -566,7 +566,7 @@ nav a:hover {
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.usuario-inicio {
+.usuario-info {
   text-align: center;
   background-color: #f4f6f8;
   padding: 1rem;
@@ -601,7 +601,6 @@ nav a:hover {
 .talleres-section ul li a:hover {
   text-decoration: underline;
 }
-
 
 
 /*Estilos para Detalle Maestro*/
@@ -715,8 +714,120 @@ nav a:hover {
   margin-bottom: 0.6rem;
 }
 
+/* Estilo de boton de inscripcion*/
+.inscribirse-btn {
+  padding: 0.6rem 1.2rem;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.inscribirse-btn:hover {
+  background-color: #1e8449;
+}
 
 
+/* Estilos de comentarios */
+.comentarios-section {
+  margin-top: 3rem;
+}
+
+.comentario-burbuja {
+  background-color: #f8f9fa;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.comentario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.estrellas {
+  color: #f1c40f;
+  font-size: 1.2rem;
+}
+
+.contenido {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.comentario-fecha {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.comentario-form {
+  margin-top: 2rem;
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.comentario-form label {
+  font-weight: 600;
+  margin-top: 1rem;
+  display: block;
+  color: #34495e;
+}
+
+.comentario-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  resize: vertical;
+}
+
+.calificacion-estrellas {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.calificacion-estrellas input[type="radio"] {
+  display: none;
+}
+
+.calificacion-estrellas label {
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.calificacion-estrellas input:checked + label {
+  color: #f1c40f;
+  transform: scale(1.1);
+}
+
+.btn-comentar {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-comentar:hover {
+  background-color: #1e8449;
+}
 
 
 /* Responsive */

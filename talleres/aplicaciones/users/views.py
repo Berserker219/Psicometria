@@ -8,7 +8,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import CustomUserCreationForm, LoginForm
 
 
-
+# clase para registrar un usuario
 class RegisterView(CreateView):
     form_class = CustomUserCreationForm
     template_name = 'users/register.html'
@@ -21,7 +21,7 @@ class RegisterView(CreateView):
         return response
     
 
-
+# clase para iniciar sesión
 class LoginView(FormView):
     form_class = LoginForm
     template_name = 'users/login.html'
@@ -36,6 +36,7 @@ class LoginView(FormView):
         return super().form_valid(form)
     
 
+# clase para cerrar sesión
 class LogoutView(RedirectView):
     url= reverse_lazy('taller:inicio')
     redirect_authenticated_user = True
@@ -44,6 +45,10 @@ class LogoutView(RedirectView):
         logout(request)
         return super().get(request, *args, **kwargs)
     
-
-class ProfileView(TemplateView):
+# clase para ver el perfil del usuario
+class ProfileView(LoginRequiredMixin,TemplateView):
     template_name = "users/detalle_perfil.html"
+    login_url = reverse_lazy('users:login')
+
+
+

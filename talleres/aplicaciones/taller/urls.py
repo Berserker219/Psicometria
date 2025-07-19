@@ -10,4 +10,7 @@ urlpatterns = [
     path('nosotros/', views.NosotrosView.as_view(), name='nosotros'),
     path('politica-privacidad/', views.Politica_PrivacidadView.as_view(), name='Politica_Privacidad'),
     path('<int:pk>/detalles/', views.TallerDetailView.as_view(), name='taller_detail'),
+    path('<int:pk>/inscribirse/', views.inscribirse_taller, name='taller_inscribirse'),
+    path('<int:pk>/comentar/', views.comentar_taller, name='taller_comentar'),
+
 ] 

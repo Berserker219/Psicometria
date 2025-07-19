@@ -1,27 +1,31 @@
 {% extends 'base.html' %}
-{% load static %}
-
 {% block content %}
-<section id="autenticacion">
-  <div class="form-container">
-    <h2>Registro de Usuario</h2>
-    <form method="post" enctype="multipart/form-data" class="auth-form">
-      {% csrf_token %}
-      {% for field in form %}
-      <div class="form-group">
-        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field }}
-        {% if field.errors %}
-        <div class="field-errors">
-          {{ field.errors }}
-        </div>
-        {% endif %}
-      </div>
-      {% endfor %}
-      <div class="form-actions">
-        <button type="submit" class="submit-button">Registrarse</button>
-      </div>
-    </form>
+
+<div class="usuario-detail-container">
+  <h1 class="titulo-usuario">{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+
+  {% if request.user.imagen %}
+    <img src="{{ request.user.imagen.url }}" alt="Foto de perfil de {{ request.user.first_name }}" class="usuario-banner">
+  {% endif %}
+
+  <div class="usuario-info">
+    <p><strong>Usuario:</strong> {{ request.user.username }}</p>
+    <p><strong>Correo:</strong> {{ request.user.email }}</p>
+    <p><strong>Registrado el:</strong> {{ request.user.date_joined|date:"d/m/Y" }}</p>
   </div>
-</section>
+
+  <div class="talleres-section">
+    <h2>🛠️ Talleres inscritos</h2>
+    {% if request.user.talleres_inscritos.all %}
+      <ul>
+        {% for taller in request.user.talleres_inscritos.all %}
+          <li><a href="{% url 'taller:taller_detail' taller.id %}">{{ taller.nombre }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No estás inscrito en ningún taller.</p>
+    {% endif %}
+  </div>
+</div>
+
 {% endblock %}

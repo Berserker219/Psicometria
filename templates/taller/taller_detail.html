@@ -19,6 +19,21 @@
     {% endif %}
   </div>
 
+  <div class="inscripcion-section">
+    {% if user.is_authenticated %}
+      {% if taller not in user.talleres_inscritos.all %}
+        <form action="{% url 'taller:taller_inscribirse' taller.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="inscribirse-btn">Inscribirme</button>
+        </form>
+      {% else %}
+        <p>✅ Ya estás inscrita en este taller.</p>
+      {% endif %}
+    {% else %}
+      <p><a href="{% url 'users:login' %}">Inicia sesión</a> para inscribirte.</p>
+    {% endif %}
+  </div>
+
   {% if taller.maestros.all %}
   <div class="taller-maestros">
     <h2>👩‍🏫 Maestro(s)</h2>
@@ -44,21 +59,58 @@
     </iframe>
   </div>
 
-  <div class="inscripcion-section">
-    <h2>📝 Inscripción</h2>
-    {% if inscritos %}
-      <button class="inscribirse-btn">Inscribirse</button>
-    {% else %}
-      <p>No hay inscritos en este taller.</p>
-    {% endif %}
+  <h2>⭐ Calificación promedio: {{ taller.calificacion_promedio|floatformat:1 }} / 5</h2>
+
+  <div class="comentarios-section">
+    <h3>🗨️ Comentarios</h3>
+    {% for comentario in taller.comentarios.all %}
+      <div class="comentario-burbuja">
+        <div class="comentario-header">
+          <strong>{{ comentario.usuario.username }}</strong>
+          <span class="estrellas">
+            {% for i in "12345"|make_list %}
+              {% if forloop.counter <= comentario.calificacion %}
+                ⭐
+              {% else %}
+                ☆
+              {% endif %}
+            {% endfor %}
+          </span>
+        </div>
+        <p class="contenido">{{ comentario.contenido }}</p>
+        <span class="comentario-fecha">{{ comentario.fecha|date:"d/m/Y H:i" }}</span>
+      </div>
+    {% empty %}
+      <p>No hay comentarios aún.</p>
+    {% endfor %}
   </div>
+
+  {% if user.is_authenticated %}
+    <form action="{% url 'taller:taller_comentar' taller.id %}" method="post" class="comentario-form">
+      {% csrf_token %}
+      <label for="contenido">Tu comentario:</label>
+      <textarea name="contenido" rows="3" placeholder="Escribe tu opinión..." required></textarea>
+
+      <label for="calificacion">Tu calificación:</label>
+      <div class="calificacion-estrellas">
+        {% for i in "12345"|make_list %}
+          <input type="radio" name="calificacion" value="{{ i }}" id="estrella{{ i }}" required>
+          <label for="estrella{{ i }}">⭐</label>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn-comentar">Enviar opinión</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'users:login' %}">Inicia sesión</a> para comentar y calificar.</p>
+  {% endif %}
+
 
 </div>
 {% endblock %}
 
+
+
 <!-- 
-Poner seccion de comenttarios
-Poner calificacion del taller
-Poner boton de inscribirse
-Poner boton de calificar taller
+
 -->

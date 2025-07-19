@@ -3,6 +3,9 @@ from .models import Taller
 from django.views.generic import ListView, DetailView, TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from datetime import timedelta
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, get_object_or_404
+from .forms import ComentarioForm
 
 # clase de inicio
 
@@ -47,3 +50,37 @@ class TallerDetailView(LoginRequiredMixin,DetailView):
         context['horas'] = horas
         context['minutos'] = minutos
         return context
+    
+
+# Vista para inscribirse en un taller
+@login_required
+def inscribirse_taller(request, pk):
+    taller = get_object_or_404(Taller, pk=pk)
+    usuario = request.user
+    if taller not in usuario.talleres_inscritos.all():
+        usuario.talleres_inscritos.add(taller)
+    return redirect('taller:taller_detail', pk=pk)
+
+
+# Vista para comentar un taller
+@login_required
+def comentar_taller(request, pk):
+    taller = get_object_or_404(Taller, pk=pk)
+    if request.method == 'POST':
+        form = ComentarioForm(request.POST)
+        if form.is_valid():
+            comentario = form.save(commit=False)
+            comentario.usuario = request.user
+            comentario.taller = taller
+            comentario.save()
+
+            # Recalcular promedio
+            todos = taller.comentarios.all()
+            promedio = sum(c.calificacion for c in todos) / todos.count()
+            taller.calificacion_promedio = promedio
+            taller.save()
+
+            return redirect('taller:taller_detail', pk=pk)
+    return redirect('taller:taller_detail', pk=pk)
+
+
