@@ -7,14 +7,17 @@ from django.utils.translation import gettext_lazy as _
 
 # Formulario de registro de usuario
 class CustomUserCreationForm(UserCreationForm):
+    imagen = forms.ImageField(required=False)
+
     class Meta:
         model = CustomUser
-        fields = ['username', 'first_name', 'last_name', 'email', 'password1', 'password2']
+        fields = ['username', 'first_name', 'last_name', 'email', 'imagen', 'password1', 'password2']
         labels = {
             'username': 'Nombre de usuario',
             'first_name': 'Nombre',
             'last_name': 'Apellidos',
             'email': 'Correo electrónico',
+            'imagen': 'Foto de perfil',
             'password1': 'Contraseña',
             'password2': 'Confirmar contraseña',
         }
@@ -23,6 +26,7 @@ class CustomUserCreationForm(UserCreationForm):
             'first_name': forms.TextInput(attrs={'class': 'form-control'}),
             'last_name': forms.TextInput(attrs={'class': 'form-control'}),
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
+            'imagen': forms.ClearableFileInput(attrs={'class': 'form-control'}),
             'password1': forms.PasswordInput(attrs={'class': 'form-control'}),
             'password2': forms.PasswordInput(attrs={'class': 'form-control'}),
         }

@@ -11,7 +11,10 @@
     <div class="maestro-info">
         <p><strong>📘 Descripción:</strong> {{ maestro.descripcion }}</p>
     </div>
+    <div class="maestro-inicio">
+        <p><strong>Empezó:</strong>{{ maestro.fecha_inicio|date:"d/m/Y" }}</p>
 
+    </div>
     <div class="talleres-section">
         <h2>🛠️ Talleres impartidos</h2>
         {% if maestro.talleres.all %}

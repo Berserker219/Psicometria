@@ -150,6 +150,12 @@ nav a:hover {
   border-radius: 6px;
 }
 
+.taller-maestros ul li a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+}
+
 .map-section iframe {
   margin-top: 1rem;
   border-radius: 8px;
@@ -530,6 +536,185 @@ nav a:hover {
     margin-top: 10px;
     font-weight: bold;
 }
+
+/* Estilos para perfiles de usuarios */
+.usuario-detail-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-size: 1rem;
+  color: #333;
+}
+
+.titulo-usuario {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 1.2rem;
+}
+
+.usuario-banner {
+  display: block;
+  margin: 0 auto 1.5rem auto;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.usuario-inicio {
+  text-align: center;
+  background-color: #f4f6f8;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.talleres-section h2 {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 0.8rem;
+}
+
+.talleres-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.talleres-section ul li {
+  background-color: #ecf0f1;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+}
+
+.talleres-section ul li a {
+  color: #2980b9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.talleres-section ul li a:hover {
+  text-decoration: underline;
+}
+
+
+
+/*Estilos para Detalle Maestro*/
+.maestro-detail-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  font-size: 1rem;
+  color: #333;
+}
+
+.titulo-maestro {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 1.2rem;
+}
+
+.maestro-banner {
+  display: block;
+  margin: 0 auto 1.5rem auto;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.maestro-info {
+  background-color: #f4f6f8;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.maestro-info p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.talleres-section h2 {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 0.8rem;
+}
+
+.talleres-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.talleres-section ul li {
+  background-color: #ecf0f1;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+}
+
+.talleres-section ul li a {
+  color: #2980b9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.talleres-section ul li a:hover {
+  text-decoration: underline;
+}
+
+/* Estilos de Politicas de Privacidad */
+
+.privacidad-section {
+  background-color: #fff;
+  padding: 3rem 2rem;
+  max-width: 1100px;
+  text-align: center;
+  margin: 2rem auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.container-privacidad h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.container-privacidad h2 {
+  font-size: 1.5rem;
+  color: #2980b9;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.container-privacidad ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+  list-style: none;        
+  padding-left: 0;         
+  margin: 0;
+}
+
+.container-privacidad ul li {
+  margin-bottom: 0.6rem;
+}
+
 
 
 

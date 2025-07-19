@@ -9,8 +9,13 @@ from datetime import timedelta
 class InicioView(TemplateView):
     template_name = 'inicio.html'
 
+# clase de Nosotros
 class NosotrosView(TemplateView):
     template_name = 'Nosotros.html'
+
+# clase de política de privacidad
+class Politica_PrivacidadView(TemplateView):
+    template_name = 'Politica_Privacidad.html'
 
 
 # Vista para listar los talleres
