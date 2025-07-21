@@ -2,6 +2,7 @@ from django.shortcuts import render
 from .models import Taller
 from django.views.generic import ListView, DetailView, TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import JsonResponse
 from datetime import timedelta
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, get_object_or_404
@@ -82,5 +83,21 @@ def comentar_taller(request, pk):
 
             return redirect('taller:taller_detail', pk=pk)
     return redirect('taller:taller_detail', pk=pk)
+
+
+# Vista para el calendario de talleres
+class TallerCalendarioView(TemplateView):
+    template_name = 'taller/calendario.html'
+
+# funcion para obtener los eventos de los talleres en formato JSON
+def eventos_talleres_json(request):
+    eventos = []
+    for taller in Taller.objects.all():
+        eventos.append({
+            'title': taller.nombre,
+            'start': taller.fecha_inicio.isoformat(),
+            'url': f'/{taller.id}/detalles/'
+        })
+    return JsonResponse(eventos, safe=False)
 
 

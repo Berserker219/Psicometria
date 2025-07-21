@@ -7,13 +7,16 @@ body {
     background-color: #f8f9fa;
     color: #333;
     line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.3s ease;
 }
+
 
 .content {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
+
 
 /* Estilos para el header */
 
@@ -232,7 +235,40 @@ nav a:hover {
     color: #555;
 }
 
-/* ... (mantén los estilos anteriores) ... */
+/* calendario*/
+.taller-vista-switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #ddd;
+  background-color: #f8f9fa;
+}
+
+.vista-tabs {
+  display: flex;
+  gap: 1rem;
+}
+
+.tab-btn {
+  padding: 0.5rem 1rem;
+  background-color: #e1e1e1;
+  color: #333;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.tab-btn:hover {
+  background-color: #d1d1d1;
+}
+
+.tab-btn.active {
+  background-color: #3498db;
+  color: white;
+}
+
 
 .taller-card {
     background-color: white;
@@ -714,6 +750,9 @@ nav a:hover {
   margin-bottom: 0.6rem;
 }
 
+
+
+
 /* Estilo de boton de inscripcion*/
 .inscribirse-btn {
   padding: 0.6rem 1.2rem;
@@ -829,6 +868,503 @@ nav a:hover {
   background-color: #1e8449;
 }
 
+/*Estilos para el header baje  */
+#main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #2c3e50;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+
+
+
+/* Estilos para el botón "Volver arriba" */
+#volver-arriba {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#volver-arriba.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#volver-arriba:hover {
+  background-color: #2980b9;
+}
+
+
+
+/* Modo oscuro*/
+/* Fondo principal en modo oscuro */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+/* Encabezado */
+.dark-mode header nav {
+  background-color: #1f1f1f;
+  border-bottom: 1px solid #333;
+}
+
+.dark-mode .inicio-container {
+  background-color: #1a1a1a; /* fondo más oscuro pero no negro puro */
+  color: #e0e0e0;            /* texto más claro para mejor contraste */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  border: 1px solid #333;
+}
+
+/* Sección de detalle de taller */
+.dark-mode .taller-detail-container {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .titulo-taller {
+  color: #fafafa;
+}
+
+.dark-mode .taller-banner {
+  filter: brightness(85%);
+}
+
+/* Detalles internos */
+.dark-mode .taller-info p,
+.dark-mode .map-section p,
+.dark-mode .inscripcion-section p {
+  color: #cccccc;
+}
+
+/* Maestros y listado */
+.dark-mode .taller-maestros ul li {
+  background-color: #202020;
+  border: 1px solid #444;
+}
+
+.dark-mode .taller-maestros ul li a {
+  color: #90caf9;
+}
+
+/* Lista de talleres - cards */
+.dark-mode .talleres-container {
+  background-color: #121212;
+}
+
+.dark-mode .taller-card {
+  background-color: #1c1c1c;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.dark-mode .taller-content {
+  background-color: #1c1c1c;
+  color: #e0e0e0;
+}
+
+.dark-mode .taller-card h2 {
+  color: #fafafa;
+}
+
+.dark-mode .taller-card p {
+  color: #bbbbbb;
+}
+
+.dark-mode .taller-image {
+  filter: brightness(80%);
+}
+
+/* Página Nosotros */
+/* 🌙 Estilo extendido en modo oscuro para "Nosotros" y sus hijos */
+.dark-mode .about-section {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* 🧱 Subcontenedor visual */
+.dark-mode .about-section .container {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* ✅ Listado de beneficios */
+.dark-mode .about-benefits li {
+  background-color: #2a2a2a;
+  color: #f0f0f0;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  border: 1px solid #444;
+}
+
+/* 📊 Estadísticas */
+.dark-mode .stats {
+  background-color: #1f1f1f;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.dark-mode .stat-item {
+  background-color: #2b2b2b;
+  color: #f1f1f1;
+  border: 1px solid #444;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+/* dark calendario*/
+.dark-mode .calendario-talleres-container {
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+}
+
+
+/* 🗣️ Testimonios */
+.dark-mode .testimonials blockquote {
+  background-color: #202020;
+  color: #e0e0e0;
+  border-left: 4px solid #3949ab;
+  margin: 1rem auto;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.dark-mode .testimonials span {
+  display: block;
+  margin-top: 0.5rem;
+  color: #90caf9;
+  font-style: italic;
+}
+
+.dark-mode .about-section h2 {
+  color: #ffffff;
+}
+
+.dark-mode .about-section h3 {
+  color: #dddddd;
+}
+
+.dark-mode .about-section p {
+  color: #cccccc;
+}
+
+.dark-mode .about-section h2 span {
+  color: #90caf9;
+}
+
+.dark-mode .about-section h2 {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.dark-mode .about-section p {
+  line-height: 1.6;
+  color: #d0d0d0;
+}
+
+/* dark politicas de privacidad*/
+.dark-mode .privacidad-section {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.dark-mode .container-privacidad {
+  background-color: #1e1e1e;
+  padding: 3rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* Títulos y subtítulos */
+.dark-mode .container-privacidad h1 {
+  color: #ffffff;
+  font-size: 2.2rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.dark-mode .container-privacidad h2 {
+  color: #90caf9;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Párrafos y contacto */
+.dark-mode .container-privacidad p {
+  color: #cccccc;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+/* Listas */
+.dark-mode .container-privacidad ul {
+  padding-left: 0;
+  margin-top: 1rem;
+}
+
+.dark-mode .container-privacidad ul li {
+  background-color: #2a2a2a;
+  color: #f1f1f1;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.6rem;
+  border-left: 4px solid #3949ab;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+/* Correos o enlaces destacados */
+.dark-mode .container-privacidad strong {
+  color: #90caf9;
+}
+
+
+/* Tarjetas de maestros */
+.dark-mode .maestro-card {
+  background-color: #1d1d1d;
+  color: #f0f0f0;
+  border: 1px solid #444;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.dark-mode .maestro-card:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+.dark-mode .maestro-card img {
+  filter: brightness(85%);
+}
+
+.dark-mode .maestro-detail-container {
+  background-color: #1c1c1c;
+  color: #f1f1f1;
+  border: 1px solid #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.dark-mode .maestro-banner {
+  filter: brightness(85%);
+  border-radius: 10px;
+}
+
+.dark-mode .maestro-info {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  color: #e0e0e0;
+}
+
+.dark-mode .maestro-info p {
+  color: #cccccc;
+}
+
+
+
+/* Footer */
+.dark-mode .site-footer {
+  background-color: #1f1f1f;
+  color: #cccccc;
+}
+
+.dark-mode .footer-bottom {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .footer-section h3 {
+  color: #90caf9;
+}
+
+.dark-mode .footer-section a {
+  color: #cccccc;
+}
+
+.dark-mode .social-icons a {
+  color: #90caf9;
+}
+
+
+/* Enlaces */
+.dark-mode a {
+  color: #90caf9;
+}
+
+.dark-mode a:hover {
+  color: #bbdefb;
+}
+
+/* Botón de modo oscuro */
+#modo-toggle {
+  background-color: #1f1f1f;
+  color: #f1f1f1;
+  border: 1px solid #444;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#modo-toggle:hover {
+  background-color: #333;
+  transform: scale(1.05);
+}
+
+/* Contenedores y tarjetas */
+.dark-mode .form-container,
+.dark-mode .usuario-detail-container,
+.dark-mode .comentario-burbuja,
+.dark-mode .talleres-section ul li {
+  background-color: #1e1e1e;
+  border: 1px solid #444;
+  box-shadow: none;
+}
+
+.dark-mode .inicio-container h1,
+.dark-mode .inicio-container h2 {
+  color: #fafafa;
+}
+
+.dark-mode .inicio-container p {
+  color: #cccccc;
+}
+
+
+/* Botones de acción */
+.dark-mode .btn-comentar,
+.dark-mode .submit-button,
+.dark-mode .inscribirse-btn {
+  background-color: #3949ab;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+}
+
+.dark-mode .btn-comentar:hover,
+.dark-mode .submit-button:hover,
+.dark-mode .inscribirse-btn:hover {
+  background-color: #1a237e;
+}
+
+/* Inputs y formularios dark */
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background-color: #2a2a2a;
+  color: #f1f1f1;
+  border: 1px solid #555;
+}
+
+/* Comentarios dark*/
+.dark-mode .comentarios-section {
+  background-color: #1c1c1c;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.dark-mode .comentario-burbuja {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+.dark-mode .comentario-header {
+  color: #f5f5f5;
+}
+
+.dark-mode .contenido {
+  color: #cccccc;
+}
+
+.dark-mode .comentario-fecha {
+  color: #999;
+}
+
+.dark-mode .comentario-form {
+  background-color: #202020;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+/* Perfiles dark*/
+.dark-mode .usuario-detail-container {
+  background-color: #1d1d1d;
+  color: #f1f1f1;
+  border: 1px solid #333;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .usuario-banner {
+  filter: brightness(85%);
+}
+
+.dark-mode .usuario-info {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  color: #e0e0e0;
+}
+
+.dark-mode .talleres-section h2 {
+  color: #90caf9;
+}
+
+.dark-mode .talleres-section ul li {
+  background-color: #232323;
+  border: 1px solid #444;
+}
+
+.dark-mode .talleres-section ul li a {
+  color: #80cbc4;
+}
+
+/* Modo oscuro calendario */
+.dark-mode .taller-vista-switch {
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #444;
+}
+
+.dark-mode .tab-btn {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.dark-mode .tab-btn:hover {
+  background-color: #333;
+}
+
+.dark-mode .tab-btn.active {
+  background-color: #3949ab;
+  color: #fff;
+}
+
 
 /* Responsive */
 
@@ -897,3 +1433,5 @@ nav a:hover {
         align-items: center;
     }
 }
+
+

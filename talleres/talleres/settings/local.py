@@ -25,9 +25,8 @@ DATABASES = {
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR.joinpath('static')]
-
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static",]
 # {% load static %}
 
 MEDIA_URL = '/media/'

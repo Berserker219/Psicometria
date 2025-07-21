@@ -3,9 +3,15 @@
 
 {% block content %}
 <div class="talleres-container">
-    <div>
-        <h1>Talleres</h1>
+    <div class="taller-vista-switch">
+        <h2>Talleres</h2>
+        <div class="vista-tabs">
+            <a href="{% url 'taller:taller_list' %}" class="tab-btn {% if request.path == '/talleres/' %}active{% endif %}">📋 Lista</a>
+            <a href="{% url 'taller:calendario' %}" class="tab-btn {% if request.path == '/calendario/' %}active{% endif %}">📅 Calendario</a>
+        </div>
     </div>
+
+
     <div class="talleres-grid">
         {% for taller in talleres %}
             <div class="taller-card">

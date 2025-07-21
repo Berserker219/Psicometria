@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <div class="taller-vista-switch">
+        <h2>Talleres</h2>
+        <div class="vista-tabs">
+            <a href="{% url 'taller:taller_list' %}" class="tab-btn {% if request.path == '/talleres/' %}active{% endif %}">📋 Lista</a>
+            <a href="{% url 'taller:calendario' %}" class="tab-btn {% if request.path == '/calendario/' %}active{% endif %}">📅 Calendario</a>
+        </div>
+    </div>
+    <div class="calendario-talleres-container">
+            <h2>📅 Calendario de Talleres</h2>
+            <div id="calendario-talleres"></div>
+    </div>
+{% endblock %}
