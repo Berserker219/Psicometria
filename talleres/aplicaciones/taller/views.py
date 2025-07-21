@@ -7,6 +7,7 @@ from datetime import timedelta
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, get_object_or_404
 from .forms import ComentarioForm
+from aplicaciones.users.models import Notificacion
 
 # clase de inicio
 
@@ -60,6 +61,13 @@ def inscribirse_taller(request, pk):
     usuario = request.user
     if taller not in usuario.talleres_inscritos.all():
         usuario.talleres_inscritos.add(taller)
+        
+    # Crear notificación
+    Notificacion.objects.create(
+        usuario=request.user,
+        mensaje=f"Te has inscrito al taller: {taller.nombre}",
+        enlace=f"/{taller.id}/detalles/"
+    )
     return redirect('taller:taller_detail', pk=pk)
 
 
@@ -83,6 +91,8 @@ def comentar_taller(request, pk):
 
             return redirect('taller:taller_detail', pk=pk)
     return redirect('taller:taller_detail', pk=pk)
+
+
 
 
 # Vista para el calendario de talleres

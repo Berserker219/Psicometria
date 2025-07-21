@@ -90,6 +90,150 @@ nav a:hover {
     font-weight: bold;
 }
 
+/* Notificaciones*/
+.notificaciones-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+#notificaciones-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.notificaciones-panel {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 300px;
+  background-color: #fff;
+  color: #333;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.notificaciones-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notificaciones-panel li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.notificaciones-panel a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.notificaciones-panel li.no-vista {
+  font-weight: bold;
+  color: black;
+}
+
+.notificaciones-panel li.no-vista a {
+  font-weight: bold;
+  background-color: white;
+  border-left: 3px solid #3498db;
+  padding-left: 8px;
+  color: #495057;
+}
+
+.notificaciones-panel .fecha {
+  font-size: 0.75rem;
+  color: #888;
+  display: block;
+}
+
+.ver-todas {
+  display: block;
+  text-align: right;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.notificaciones-panel li:not(.no-vista) {
+  font-weight: normal;
+  background-color: #f9f9f9;
+  color: #555;
+}
+
+/*contador de notificaciones*/
+.contador {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: crimson;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  width: 18px;
+  height: 18px;
+  text-align: center;
+  line-height: 18px;
+}
+
+/* Notificaciones pagina*/
+.notificaciones-pagina {
+  max-width: 700px;
+  margin: 2rem auto;
+  margin-top: 7rem ;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 0 12px rgba(0,0,0,0.05);
+}
+
+.notificaciones-pagina h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.notificaciones-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.notificacion-item {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  background-color: #f9f9f9;
+  transition: background-color 0.3s ease;
+}
+
+.notificacion-item.no-vista {
+  background-color: #eef3ff;
+  border-left: 4px solid #3498db;
+}
+
+.notificacion-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notificacion-contenido .mensaje a {
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+}
+
+.notificacion-contenido .fecha {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+
 
 /* Estilos para la página de inicio */
 .content {
@@ -932,6 +1076,61 @@ body.dark-mode {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   border: 1px solid #333;
 }
+
+/* Modo oscuro de notificaciones*/
+.dark-mode .notificaciones-panel {
+  background-color: #1f1f1f;
+  color: #f0f0f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.dark-mode .notificaciones-panel li {
+  border-bottom: 1px solid #444;
+}
+
+.dark-mode .notificaciones-panel .fecha {
+  color: #aaa;
+}
+
+
+.dark-mode .notificaciones-panel li:not(.no-vista) {
+  background-color: #1a1a1a;
+}
+
+.dark-mode .notificaciones-panel li.no-vista a {
+  background-color: #202020;
+  border-left-color: #90caf9;
+  color: #e0e0e0;
+}
+
+/* Modo oscuro notificaciones pagina*/
+.dark-mode .notificaciones-pagina {
+  background-color: #1f1f1f;
+  color: #f0f0f0;
+  box-shadow: 0 0 12px rgba(0,0,0,0.3);
+}
+
+.dark-mode .notificaciones-pagina h2{
+  color: #f0f0f0;
+}
+.dark-mode .notificacion-item {
+  border-bottom: 1px solid #444;
+  background-color: #2a2a2a;
+}
+
+.dark-mode .notificacion-item.no-vista {
+  background-color: #444;
+  border-left-color: #90caf9;
+}
+
+.dark-mode .mensaje a {
+  color: #eee;
+}
+
+.dark-mode .fecha {
+  color: #aaa;
+}
+
 
 /* Sección de detalle de taller */
 .dark-mode .taller-detail-container {

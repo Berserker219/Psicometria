@@ -8,7 +8,24 @@
             <li><a href="{% url 'taller:inicio' %}">Inicio</a></li>
             <li><a href="{% url 'taller:taller_list' %}">Talleres</a></li>
             <li><a href="{% url 'taller:nosotros' %}">Nosotros</a></li>
-            
+            <div class="notificaciones-dropdown">
+                <button id="notificaciones-btn">🔔</button>
+                <div id="notificaciones-panel" class="notificaciones-panel">
+                    <h4>Notificaciones</h4>
+                    <ul id="notificaciones-lista">
+                        {% for notif in notificaciones|slice:":5" %}
+                        <li class="{% if not notif.vista %}no-vista{% endif %}">
+                            <a href="{{ notif.enlace }}">{{ notif.mensaje }}</a>
+                            <span class="fecha">{{ notif.fecha|date:"d M H:i" }}</span>
+                        </li>
+                        {% empty %}
+                        <li>No tienes notificaciones aún 😊</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="{% url 'users:listado_notificaciones' %}" class="ver-todas">Ver todas</a>
+                </div>
+            </div>
+
             {% if user.is_authenticated %}
                 <li><a href="{% url 'users:profile' %}">Perfil</a></li>
                 <li class="separator">|</li>

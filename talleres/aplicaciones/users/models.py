@@ -12,3 +12,12 @@ class CustomUser(AbstractUser):
     talleres_inscritos = models.ManyToManyField('taller.Taller', related_name='alumnos')
     imagen = models.ImageField(upload_to='usuarios/', null=True, blank=True)
 
+class Notificacion(models.Model):
+    usuario = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
+    mensaje = models.CharField(max_length=255)
+    enlace = models.URLField(blank=True, null=True)
+    vista = models.BooleanField(default=False)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.usuario.username} → {self.mensaje[:30]}"

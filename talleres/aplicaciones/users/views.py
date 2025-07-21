@@ -1,8 +1,10 @@
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, FormView, RedirectView, TemplateView
+from django.views.generic import CreateView, FormView, RedirectView, TemplateView, ListView
 from django.contrib.auth import login,logout,authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
+from .models import Notificacion
+from django.http import JsonResponse
 
 # Formularios
 from .forms import CustomUserCreationForm, LoginForm
@@ -51,4 +53,27 @@ class ProfileView(LoginRequiredMixin,TemplateView):
     login_url = reverse_lazy('users:login')
 
 
+
+# clase para ver las notificaciones del usuario *
+class NotificacionListView(ListView):
+    model = Notificacion
+    template_name = 'users/notificaciones.html'
+    context_object_name = 'notificaciones'
+
+    def get_queryset(self):
+        return Notificacion.objects.filter(usuario=self.request.user).order_by('-fecha')
+
+
+def notificaciones_contador(request):
+    if request.user.is_authenticated:
+        cantidad = Notificacion.objects.filter(usuario=request.user, vista=False).count()
+        return JsonResponse({'no_vistas': cantidad})
+    return JsonResponse({'no_vistas': 0})
+
+# Función para marcar notificaciones como vistas
+def marcar_notificaciones_vistas(request):
+    if request.user.is_authenticated:
+        Notificacion.objects.filter(usuario=request.user, vista=False).update(vista=True)
+        return JsonResponse({'status': 'ok'})
+    return JsonResponse({'status': 'not-authenticated'})
 

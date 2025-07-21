@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="notificaciones-pagina">
+  <h2><span class="emoji">🔔</span> Centro de Actividad</h2>
+  {% if notificaciones %}
+  <ul class="notificaciones-lista">
+    {% for notif in notificaciones %}
+      <li class="notificacion-item {% if not notificaciones.vista %}no-vista{% endif %}">
+        <div class="notificacion-contenido">
+          <span class="mensaje"><a href="{{ notif.enlace }}">{{ notif.mensaje }}</a></span>
+          <span class="fecha">{{ notif.fecha|date:"d M Y H:i" }}</span>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <div class="sin-notificaciones">
+      <p>No tienes notificaciones por ahora 😊</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
